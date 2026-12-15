@@ -1,0 +1,17 @@
+---
+interface Props {
+  label?: string;
+  title: string;
+  text?: string;
+  meta?: string;
+}
+
+const { label = 'Nothing here yet', title, text, meta } = Astro.props;
+---
+
+<div class="empty" data-reveal>
+  <p class="empty__label">{label}</p>
+  <p class="empty__title">{title}</p>
+  {text && <p class="empty__text">{text}</p>}
+  {meta && <p class="empty__meta">{meta}</p>}
+</div>

@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Art from '../components/Art.astro';
+import Icon from '../components/Icon.astro';
+import ContactLinks from '../components/ContactLinks.astro';
+import { exploring, interests, intro } from '../data/home';
+import { site } from '../data/site';
+import { ART_PALETTE, type ArtKind } from '../lib/art';
+
+const style = (kind: ArtKind) =>
+  `--art-from:${ART_PALETTE[kind].from};--art-to:${ART_PALETTE[kind].to}`;
+---
+
+<BaseLayout>
+  <!-- ---------------------------------------------------------------- hero -->
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__top">
+        <p class="eyebrow">{site.role}</p>
+        <span class="hero__rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="hero__intro">
+        <h1 class="display">
+          {intro.headline.lead} <em>{intro.headline.emphasis}</em>{intro.headline.tail}
+        </h1>
+
+        <div class="hero__copy">
+          <p class="lead">{intro.paragraphs[0]}</p>
+          <p>{intro.paragraphs[1]}</p>
+        </div>
+
+        <p class="script-note">{intro.signOff}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- exploring -->
+  <section class="section section--sky" id="exploring">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="label">01 — Currently exploring</p>
+        <p class="section__index">On my desk</p>
+      </div>
+
+      <h2 class="h2 section__title" data-reveal>Things I keep coming back to.</h2>
+
+      <div class="topics">
+        {
+          exploring.map((topic, index) => (
+            <article class="topic" data-reveal>
+              <p class="topic__index">{String(index + 1).padStart(2, '0')}</p>
+              <h3>{topic.title}</h3>
+              <p>{topic.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- interests -->
+  <section class="section section--end" id="interests">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="label">02 — Selected interests</p>
+        <p class="section__index">Beyond code</p>
+      </div>
+
+      <h2 class="h2 section__title" data-reveal>Where the rest of my attention goes.</h2>
+
+      <div class="tiles tiles--three">
+        {
+          interests.map((interest) => (
+            <article class="tile" data-reveal>
+              <div class="tile__art" style={style(interest.art)}>
+                <Art kind={interest.art} />
+              </div>
+              <div class="tile__body">
+                <h3 class="tile__title">{interest.title}</h3>
+                <p class="tile__caption">{interest.caption}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="section__more">
+        <a class="arrow-link" href="/beyond-code/">
+          More of what I love <Icon name="arrow-right" size={12} />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ contact -->
+  <section class="section section--start" id="contact">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="label">03 — Get in touch</p>
+        <p class="section__index">Open to ideas</p>
+      </div>
+
+      <div class="touch" data-reveal>
+        <div>
+          <h2 class="h2" style="margin-bottom:1rem">Let's connect.</h2>
+          <div class="prose">
+            <p>
+              I'm always open to interesting conversations, new ideas, and opportunities to
+              collaborate.
+            </p>
+            <p>Feel free to reach out.</p>
+          </div>
+        </div>
+
+        <div>
+          <ContactLinks variant="pills" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

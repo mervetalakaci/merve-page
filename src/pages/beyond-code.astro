@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Art from '../components/Art.astro';
+import Icon from '../components/Icon.astro';
+import { favorites } from '../data/favorites';
+import { ART_PALETTE } from '../lib/art';
+
+const style = (kind: (typeof favorites)[number]['art']) =>
+  `--art-from:${ART_PALETTE[kind].from};--art-to:${ART_PALETTE[kind].to}`;
+---
+
+<BaseLayout
+  title="Beyond Code"
+  description="The things that make me, me — a city, a bowl of soup, a film, a show. Small favourites outside of software."
+>
+  <header class="page-head">
+    <div class="container">
+      <div class="page-head__inner">
+        <p class="eyebrow">Beyond code</p>
+        <h1>The things that make me, me.</h1>
+        <p class="lead">
+          Software is what I do, not all of who I am. These are the places, tastes and stories I
+          return to — the small things that make a life feel like one.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="favorites">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="label">My favorites</p>
+        <p class="section__index">A short list</p>
+      </div>
+
+      <div class="favorites favorites--five">
+        {
+          favorites.map((favorite) => (
+            <article class="favorite" data-reveal>
+              <div class="favorite__art" style={style(favorite.art)}>
+                <Art kind={favorite.art} label={favorite.name} />
+              </div>
+              <div class="favorite__meta">
+                <p class="favorite__cat">{favorite.category}</p>
+                <h2 class="favorite__name">{favorite.name}</h2>
+                <p class="favorite__note">{favorite.note}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sky">
+    <div class="container container--narrow closing">
+      <blockquote class="closing__quote">
+        <p class="script-note">
+          “The best kind of life is a collection of small, well-noticed things.”
+        </p>
+        <footer class="eyebrow">A note to myself</footer>
+      </blockquote>
+
+      <a class="arrow-link" href="/contact/">
+        Tell me about your favourites <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .closing {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    justify-items: start;
+  }
+
+  .closing__quote {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .closing__quote .script-note {
+    max-width: 34ch;
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+    line-height: 1.4;
+  }
+</style>

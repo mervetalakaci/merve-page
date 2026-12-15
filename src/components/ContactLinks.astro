@@ -1,0 +1,47 @@
+---
+import { socials, type SocialIcon } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'cards' | 'pills';
+  /** Kanallar: bu listedekiler gizlenir. */
+  exclude?: SocialIcon[];
+  id?: string;
+}
+
+const { variant = 'cards', exclude = [], id } = Astro.props;
+
+const items = socials.filter((social) => !exclude.includes(social.icon));
+---
+
+{
+  variant === 'pills' ? (
+    <ul class="links" id={id} style="list-style:none;padding:0">
+      {items.map((social) => (
+        <li>
+          <a class="link-pill" href={social.href}>
+            <Icon name={social.icon} size={13} />
+            {social.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <ul class="contact-list" id={id} style="list-style:none;padding:0">
+      {items.map((social) => (
+        <li>
+          <a class="contact-card" href={social.href}>
+            <span class="contact-card__icon">
+              <Icon name={social.icon} size={14} />
+            </span>
+            <span class="contact-card__text">
+              <span class="contact-card__label">{social.label}</span>
+              <span class="contact-card__value">{social.display}</span>
+            </span>
+            <Icon name="arrow-up-right" size={13} class="contact-card__arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

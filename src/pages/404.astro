@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist — but the rest of the site does.">
+  <section class="section">
+    <div class="container container--narrow">
+      <p class="eyebrow">404</p>
+      <h1 class="display" style="margin-block:1rem 1.25rem">This page took a different path.</h1>
+      <p class="lead" style="margin-bottom:2rem">
+        The link may be old, or the page may have moved. Let's get you back somewhere useful.
+      </p>
+      <div class="links">
+        <a class="link-pill" href="/"><Icon name="arrow-right" size={12} /> Home</a>
+        <a class="link-pill" href="/about/">About</a>
+        <a class="link-pill" href="/contact/">Contact</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

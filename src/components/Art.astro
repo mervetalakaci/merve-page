@@ -1,0 +1,22 @@
+---
+import { getArt, type ArtKind } from '../lib/art';
+
+interface Props {
+  kind: ArtKind;
+  label?: string;
+}
+
+const { kind, label } = Astro.props;
+---
+
+<svg
+  class="art"
+  viewBox="0 0 400 300"
+  preserveAspectRatio="xMidYMid meet"
+  role={label ? 'img' : undefined}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  {label && <title>{label}</title>}
+  <Fragment set:html={getArt(kind)} />
+</svg>

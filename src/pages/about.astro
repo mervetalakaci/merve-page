@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { aboutIntro, skills, timeline } from '../data/about';
+import { socials } from '../data/site';
+
+const linkedin = socials.find((social) => social.icon === 'linkedin');
+---
+
+<BaseLayout
+  title="About"
+  description="One step at a time — from computer engineering in Ankara to distributed systems in production."
+>
+  <header class="page-head">
+    <div class="container">
+      <div class="page-head__inner">
+        <p class="eyebrow">About</p>
+        <h1>A software engineer with a soft spot for the details.</h1>
+        <p class="lead">{aboutIntro.lead}</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- -------------------------------------------------------------- story -->
+  <section class="section" id="story">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="label">01 — My story</p>
+        <p class="section__index">2015 — today</p>
+      </div>
+
+      <h2 class="h2 section__title" data-reveal>How I got here.</h2>
+
+      <div class="timeline">
+        {
+          timeline.map((item) => (
+            <article class="timeline__item" data-reveal>
+              <p class="timeline__period">{item.period}</p>
+              <div class="timeline__body">
+                <h3 class="timeline__title">{item.title}</h3>
+                <p class="timeline__text">{item.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="timeline__more">
+        <span>Roles, dates and everything in between</span>
+        <a
+          class="arrow-link"
+          href={linkedin?.href ?? '/contact/'}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          More on LinkedIn
+          <Icon name="arrow-up-right" size={12} />
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- skills -->
+  <section class="section section--sky" id="skills">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="label">02 — Technical skills</p>
+        <p class="section__index">Day to day</p>
+      </div>
+
+      <h2 class="h2 section__title" data-reveal>The tools I reach for.</h2>
+
+      <div class="skills">
+        {
+          skills.map((group) => (
+            <div class="skill-row" data-reveal>
+              <p class="skill-row__name">{group.category}</p>
+              <div class="skill-row__items">
+                {group.items.map((item) => (
+                  <span>{item}</span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------------- cta -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="touch" data-reveal>
+        <div>
+          <p class="label label--plain" style="margin-bottom:0.75rem">Next</p>
+          <h2 class="cta-title">Want to know more, or work together?</h2>
+        </div>
+        <div>
+          <a class="arrow-link" href="/contact/">
+            Get in touch <Icon name="arrow-right" size={15} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .timeline__more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1.25rem;
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+</style>

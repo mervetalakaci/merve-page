@@ -1,0 +1,19 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+.pnpm-store/
+
+# local tooling (node workaround used only on this machine)
+.tools/
+.shots/
+
+# logs & OS noise
+*.log
+.DS_Store
+
+# env
+.env
+.env.production

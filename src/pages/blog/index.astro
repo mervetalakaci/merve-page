@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+---
+
+<BaseLayout
+  title="Blog"
+  description="Occasional notes on backend engineering, architecture and learning. Coming soon."
+>
+  <header class="page-head">
+    <div class="container">
+      <div class="page-head__inner">
+        <p class="eyebrow">Blog</p>
+        <h1>Notes, when there's something to say.</h1>
+        <p class="lead">
+          Short pieces about systems, teams and learning — written mostly for my future self, kept
+          public in case they are useful to someone else.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <EmptyState
+        label="Coming soon"
+        title="Nothing published yet."
+        text="Whatever I write will appear here first. Until then this page stays empty on purpose — no filler posts, no borrowed words."
+      />
+    </div>
+  </section>
+</BaseLayout>

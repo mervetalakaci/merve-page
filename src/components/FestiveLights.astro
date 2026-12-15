@@ -1,0 +1,46 @@
+---
+/**
+ * Sayfa başında sallanan ışık dizisi — yılbaşı süsü.
+ * Tel ve ampuller aynı noktalardan üretilir (viewBox yüksekliği 40 birim).
+ */
+const count = 27;
+const palette = ['#c0554a', '#e0aa45', '#3a7a5a', '#f1e8d5'];
+const VIEW_H = 40;
+
+const bulbs = Array.from({ length: count }, (_, i) => {
+  const t = i / (count - 1);
+  const y = 4 + Math.sin(t * Math.PI) * 20;
+  return {
+    left: 2 + t * 96,
+    y,
+    topPct: (y / VIEW_H) * 100,
+    color: palette[i % palette.length],
+    delay: ((i * 0.41) % 2.6).toFixed(2),
+    drop: i % 2 === 0 ? 2 : 5,
+  };
+});
+
+const wire = bulbs.map((b) => `${b.left} ${b.y}`).join(' L ');
+---
+
+<div class="festive" aria-hidden="true">
+  <svg class="festive__wire" viewBox={`0 0 100 ${VIEW_H}`} preserveAspectRatio="none" focusable="false">
+    <path
+      d={`M ${wire}`}
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1"
+      vector-effect="non-scaling-stroke"></path>
+  </svg>
+
+  <div class="festive__bulbs">
+    {
+      bulbs.map((b) => (
+        <span
+          class="bulb"
+          style={`left:${b.left}%;top:${b.topPct}%;--bulb:${b.color};--d:${b.delay}s;--drop:${b.drop}px`}
+        />
+      ))
+    }
+  </div>
+</div>

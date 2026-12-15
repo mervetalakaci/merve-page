@@ -1,0 +1,80 @@
+---
+type IconName =
+  | 'mail'
+  | 'linkedin'
+  | 'arrow-right'
+  | 'arrow-left'
+  | 'arrow-up-right'
+  | 'spark'
+  | 'pin';
+
+interface Props {
+  name: IconName;
+  size?: number | string;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+const stroke = {
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': 1.6,
+  'stroke-linecap': 'round',
+  'stroke-linejoin': 'round',
+} as const;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+  {...stroke}
+>
+  {name === 'mail' && (
+    <>
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+      <path d="m3.5 7.5 8.5 5.8 8.5-5.8" />
+    </>
+  )}
+  {name === 'linkedin' && (
+    <>
+      <rect x="2.5" y="2.5" width="19" height="19" rx="3.5" />
+      <path d="M7.2 10.4V17" />
+      <path d="M7.2 7.3v.02" />
+      <path d="M11.4 17v-3.9a3 3 0 0 1 6 0V17" />
+    </>
+  )}
+  {name === 'arrow-right' && (
+    <>
+      <path d="M4 12h15" />
+      <path d="m13 6 6 6-6 6" />
+    </>
+  )}
+  {name === 'arrow-left' && (
+    <>
+      <path d="M20 12H5" />
+      <path d="m11 6-6 6 6 6" />
+    </>
+  )}
+  {name === 'arrow-up-right' && (
+    <>
+      <path d="M7 17 17 7" />
+      <path d="M8.5 7H17v8.5" />
+    </>
+  )}
+  {name === 'spark' && (
+    <>
+      <path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4" />
+      <path d="M6.8 6.8 9 9M15 15l2.2 2.2M17.2 6.8 15 9M9 15l-2.2 2.2" />
+    </>
+  )}
+  {name === 'pin' && (
+    <>
+      <path d="M12 21s6.5-6.1 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 14.9 12 21 12 21Z" />
+      <circle cx="12" cy="10.5" r="2.3" />
+    </>
+  )}
+</svg>

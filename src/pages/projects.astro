@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmptyState from '../components/EmptyState.astro';
+---
+
+<BaseLayout
+  title="Projects"
+  description="Things I build outside of work — mobile apps, websites and small tools. Coming soon."
+>
+  <header class="page-head">
+    <div class="container">
+      <div class="page-head__inner">
+        <p class="eyebrow">Projects</p>
+        <h1>Things I've built.</h1>
+        <p class="lead">
+          The apps, sites and small experiments I make for myself. This list is still being
+          written — I would rather publish something finished than a placeholder.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <EmptyState
+        label="Coming soon"
+        title="This page is being built."
+        text="Mobile apps, websites and a few small tools will live here — one honest project at a time, as each is ready to be shown."
+        meta="Mobile apps · Websites · Tools"
+      />
+    </div>
+  </section>
+</BaseLayout>
